@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CM Informática — Tecnologia que Resolve</title>
+  <meta name="description"
+    content="Computadores, periféricos, componentes e serviços de TI. Entrega rápida, garantia e suporte técnico especializado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+  <button class="botao-tema">
+    <span>☀️</span>
+    <span>🌙</span>
+  </button>
+
+  <header id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-cm">
+          <img class="logo-img" src="/assets/CM Informatica.jpg" alt="CM Informática">
+        </span>
+        <span class="logo-text">CM Informática</span>
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-toggle" aria-label="Buscar" onclick="toggleSearch()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+        <button class="cart-toggle" aria-label="Carrinho" onclick="toggleCart()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-toggle" aria-label="Menu" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Search bar -->
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="text" placeholder="Buscar produtos, marcas, categorias..." id="searchInput"
+          onkeyup="handleSearch(event)">
+        <button onclick="toggleSearch()" class="search-close">&times;</button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#categorias" onclick="toggleMobileMenu()">Categorias</a>
+      <a href="#produtos" onclick="toggleMobileMenu()">Produtos</a>
+      <a href="#ofertas" onclick="toggleMobileMenu()">Ofertas</a>
+      <a href="#servicos" onclick="toggleMobileMenu()">Serviços</a>
+      <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Frete grátis acima de R$ 299,00
+        </div>
+        <h1 class="hero-title">
+          Tecnologia que<br>
+          <span class="hero-highlight">resolve de verdade.</span>
+        </h1>
+        <p class="hero-desc">
+          Computadores, periféricos e componentes com garantia, suporte técnico especializado e entrega rápida. Quem
+          compra, volta.
+        </p>
+        <div class="hero-ctas">
+          <a href="#produtos" class="btn-primary">
+            Ver Produtos
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="#servicos" class="btn-secondary">Nossos Serviços</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Garantia real</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+            <span>Entrega rápida</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            <span>Suporte humano</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card hero-card-1">
+          <div class="hero-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <div class="hero-card-label">Notebooks</div>
+          <div class="hero-card-price">a partir de <strong>R$ 3136,00</strong></div>
+        </div>
+        <div class="hero-card hero-card-2">
+          <div class="hero-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)"
+              stroke-width="1.5">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <line x1="9" y1="1" x2="9" y2="4" />
+              <line x1="15" y1="1" x2="15" y2="4" />
+              <line x1="9" y1="20" x2="9" y2="23" />
+              <line x1="15" y1="20" x2="15" y2="23" />
+              <line x1="20" y1="9" x2="23" y2="9" />
+              <line x1="20" y1="14" x2="23" y2="14" />
+              <line x1="1" y1="9" x2="4" y2="9" />
+              <line x1="1" y1="14" x2="4" y2="14" />
+            </svg>
+          </div>
+          <div class="hero-card-label">Processadores</div>
+          <div class="hero-card-price">a partir de <strong>R$ 899</strong></div>
+        </div>
+        <div class="hero-card hero-card-3">
+          <div class="hero-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-warm)" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+          </div>
+          <div class="hero-card-label">SSDs</div>
+          <div class="hero-card-price">a partir de <strong>R$ 511,30</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust-bar">
+    <div class="container trust-grid">
+      <div class="trust-item animate-on-scroll">
+        <div class="trust-number" data-count="4800">0</div>
+        <div class="trust-label">Clientes atendidos</div>
+      </div>
+      <div class="trust-item animate-on-scroll">
+        <div class="trust-number" data-count="12">0</div>
+        <div class="trust-label">Anos de mercado</div>
+      </div>
+      <div class="trust-item animate-on-scroll">
+        <div class="trust-number">4.9<span class="trust-star">&#9733;</span></div>
+        <div class="trust-label">Avaliação Google</div>
+      </div>
+      <div class="trust-item animate-on-scroll">
+        <div class="trust-number">24h</div>
+        <div class="trust-label">Suporte técnico</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categorias">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">// Navegue</span>
+        <h2 class="section-title">Encontre o que precisa</h2>
+        <p class="section-subtitle">Categorias organizadas para você chegar rápido ao que procura.</p>
+      </div>
+      <div class="cat-grid">
+        <a href="#produtos" class="cat-card animate-on-scroll" data-cat="notebooks">
+          <div class="cat-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="2" y1="20" x2="22" y2="20" />
+            </svg>
+          </div>
+          <h3>Notebooks</h3>
+          <span class="cat-count">24 produtos</span>
+        </a>
+        <a href="#produtos" class="cat-card animate-on-scroll" data-cat="desktops">
+          <div class="cat-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <h3>Desktops</h3>
+          <span class="cat-count">18 produtos</span>
+        </a>
+        <a href="#produtos" class="cat-card animate-on-scroll" data-cat="componentes">
+          <div class="cat-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <line x1="9" y1="1" x2="9" y2="4" />
+              <line x1="15" y1="1" x2="15" y2="4" />
+              <line x1="9" y1="20" x2="9" y2="23" />
+              <line x1="15" y1="20" x2="15" y2="23" />
+              <line x1="20" y1="9" x2="23" y2="9" />
+              <line x1="20" y1="14" x2="23" y2="14" />
+              <line x1="1" y1="9" x2="4" y2="9" />
+              <line x1="1" y1="14" x2="4" y2="14" />
+            </svg>
+          </div>
+          <h3>Componentes</h3>
+          <span class="cat-count">56 produtos</span>
+        </a>
+        <a href="#produtos" class="cat-card animate-on-scroll" data-cat="perifericos">
+          <div class="cat-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <line x1="6" y1="10" x2="6" y2="10.01" />
+              <line x1="10" y1="10" x2="10" y2="10.01" />
+              <line x1="14" y1="10" x2="14" y2="10.01" />
+              <line x1="18" y1="10" x2="18" y2="10.01" />
+              <line x1="6" y1="14" x2="6" y2="14.01" />
+              <line x1="10" y1="14" x2="10" y2="14.01" />
+              <line x1="14" y1="14" x2="14" y2="14.01" />
+              <line x1="18" y1="14" x2="18" y2="14.01" />
+            </svg>
+          </div>
+          <h3>Periféricos</h3>
+          <span class="cat-count">38 produtos</span>
+        </a>
+        <a href="#produtos" class="cat-card animate-on-scroll" data-cat="armazenamento">
+          <div class="cat-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+          </div>
+          <h3>Armazenamento</h3>
+          <span class="cat-count">22 produtos</span>
+        </a>
+        <a href="#produtos" class="cat-card animate-on-scroll" data-cat="redes">
+          <div class="cat-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12.55a11 11 0 0114.08 0" />
+              <path d="M1.42 9a16 16 0 0121.16 0" />
+              <path d="M8.53 16.11a6 6 0 016.95 0" />
+              <line x1="12" y1="20" x2="12.01" y2="20" />
+            </svg>
+          </div>
+          <h3>Redes</h3>
+          <span class="cat-count">15 produtos</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="produtos">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">// Catálogo</span>
+        <h2 class="section-title">Mais vendidos da semana</h2>
+        <p class="section-subtitle">Selecionados com base na preferência dos nossos clientes. Qualidade garantida.</p>
+      </div>
+      <div class="product-filters">
+        <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+        <button class="filter-btn" onclick="filterProducts('notebooks')">Notebooks</button>
+        <button class="filter-btn" onclick="filterProducts('desktops')">Desktops</button>
+        <button class="filter-btn" onclick="filterProducts('componentes')">Componentes</button>
+        <button class="filter-btn" onclick="filterProducts('perifericos')">Periféricos</button>
+        <button class="filter-btn" onclick="filterProducts('armazenamento')">Armazenamento</button>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALS / COUNTDOWN -->
+  <section class="deals" id="ofertas">
+    <div class="deals-bg-pattern"></div>
+    <div class="container deals-inner">
+      <div class="deals-content animate-on-scroll">
+        <span class="section-label" style="color:var(--accent-warm)">// Oferta relâmpago</span>
+        <h2 class="section-title">Promoção acaba em:</h2>
+        <div class="countdown" id="countdown">
+          <div class="countdown-block"><span id="cdHours">08</span><small>Horas</small></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-block"><span id="cdMins">42</span><small>Min</small></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-block"><span id="cdSecs">15</span><small>Seg</small></div>
+        </div>
+        <p class="deals-desc">Descontos de até <strong>40%</strong> em produtos selecionados. Estoque limitado — quando
+          acabar, acabou.</p>
+        <a href="#produtos" class="btn-primary" style="background:var(--accent-warm)">
+          Aproveitar Agora
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+      <div class="deals-cards animate-on-scroll">
+        <div class="deal-card">
+          <div class="deal-badge">-35%</div>
+          <div class="deal-info">
+            <h4>SSD NVMe 1TB</h4>
+            <p class="deal-old">R$ 549,90</p>
+            <p class="deal-new">R$ 357,40</p>
+          </div>
+        </div>
+        <div class="deal-card">
+          <div class="deal-badge">-25%</div>
+          <div class="deal-info">
+            <h4>Monitor 27" 165Hz</h4>
+            <p class="deal-old">R$ 1.899,90</p>
+            <p class="deal-new">R$ 1.424,90</p>
+          </div>
+        </div>
+        <div class="deal-card">
+          <div class="deal-badge">-40%</div>
+          <div class="deal-info">
+            <h4>Teclado Mecânico RGB</h4>
+            <p class="deal-old">R$ 399,90</p>
+            <p class="deal-new">R$ 239,90</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicos">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">// Serviços</span>
+        <h2 class="section-title">Não vendemos só produtos.</h2>
+        <p class="section-subtitle">Oferecemos soluções completas em tecnologia para você não ficar na mão.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <path
+                d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+            </svg>
+          </div>
+          <h3>Manutenção & Reparo</h3>
+          <p>Diagnóstico gratuito, reparo de hardware e software. Seu equipamento como novo.</p>
+          <a href="https://wa.me/5500000000000?text=Olá! Preciso de assistência técnica." class="service-link"
+            target="_blank">Solicitar orçamento &rarr;</a>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)"
+              stroke-width="1.5">
+              <path
+                d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <h3>Montagem de PCs</h3>
+          <p>Montamos o computador ideal para seu uso — trabalho, estudo ou gaming. Consulte-nos.</p>
+          <a href="https://wa.me/5500000000000?text=Olá! Quero montar um PC." class="service-link"
+            target="_blank">Montar meu PC &rarr;</a>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-warm)" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </div>
+          <h3>Suporte Empresarial</h3>
+          <p>Contratos de manutenção para empresas. Rede, servidores, estações de trabalho.</p>
+          <a href="https://wa.me/5500000000000?text=Olá! Quero saber sobre suporte empresarial." class="service-link"
+            target="_blank">Falar com consultor &rarr;</a>
+        </div>
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="1.5">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <h3>Upgrade & Otimização</h3>
+          <p>Seu PC lento? Fazemos upgrade de hardware e otimização de software para máxima performance.</p>
+          <a href="https://wa.me/5500000000000?text=Olá! Quero fazer um upgrade." class="service-link"
+            target="_blank">Quero mais velocidade &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="depoimentos">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">// Prova social</span>
+        <h2 class="section-title">Quem comprou, recomenda.</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"Comprei meu notebook e chegou em 2 dias. Quando tive dúvida na configuração, o
+            suporte resolveu na hora pelo WhatsApp. Serviço de primeira."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RF</div>
+            <div>
+              <strong>Rafael Ferreira</strong>
+              <span>São Paulo, SP</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"Montaram o PC gamer que eu queria dentro do meu orçamento. Roda tudo no ultra.
+            Melhor custo-benefício que encontrei."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AS</div>
+            <div>
+              <strong>Amanda Santos</strong>
+              <span>Campinas, SP</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-text">"Contratei o suporte empresarial para meu escritório. 15 máquinas, zero dor de
+            cabeça. Resposta rápida e preço justo."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">CL</div>
+            <div>
+              <strong>Carlos Lima</strong>
+              <span>Ribeirão Preto, SP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">// Dúvidas frequentes</span>
+        <h2 class="section-title">Respondemos antes de você perguntar.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item animate-on-scroll">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Qual o prazo de entrega?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Entregamos em toda a região em até 48h para compras até 14h. Para demais regiões, o prazo é de 3 a 7 dias
+              úteis via transportadora. Frete grátis para compras acima de R$ 299.</p>
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Os produtos têm garantia?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Todos os produtos possuem garantia de no mínimo 12 meses. Componentes e periféricos seguem a
+              garantia do fabricante. Em caso de defeito, fazemos a troca sem burocracia.</p>
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Quais formas de pagamento?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Aceitamos cartão de crédito (até 12x), débito, PIX (com 5% de desconto), boleto bancário e transferência.
+              Pagamento seguro com criptografia.</p>
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Posso trocar ou devolver um produto?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Você tem 7 dias corridos após o recebimento para solicitar troca ou devolução, conforme o Código de
+              Defesa do Consumidor. O produto deve estar em sua embalagem original.</p>
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Vocês fazem instalação e configuração?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Oferecemos serviço de montagem, instalação de sistemas, configuração de rede e otimização. Consulte
+              os valores na seção de serviços ou pelo WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / FINAL CTA -->
+  <section class="newsletter">
+    <div class="container newsletter-inner">
+      <div class="newsletter-content animate-on-scroll">
+        <h2 class="section-title">Receba ofertas exclusivas</h2>
+        <p class="section-subtitle">Promoções relâmpago, lançamentos e descontos direto no seu e-mail. Sem spam —
+          cancele quando quiser.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="Seu melhor e-mail" required>
+          <button type="submit" class="btn-primary">Quero receber</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:16px">
+          <span class="logo-cm">CM</span>
+          <span class="logo-text">Informática</span>
+        </div>
+        <p>Tecnologia que resolve de verdade. Desde 2014 equipando pessoas e empresas com as melhores soluções em TI.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg></a>
+          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg></a>
+          <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#servicos">Serviços</a>
+      </div>
+      <div class="footer-links">
+        <h4>Institucional</h4>
+        <a href="#">Sobre nós</a>
+        <a href="#">Política de privacidade</a>
+        <a href="#">Termos de uso</a>
+        <a href="#">Trocas e devoluções</a>
+      </div>
+      <div class="footer-links">
+        <h4>Contato</h4>
+        <a href="https://wa.me/553533641376" target="_blank">WhatsApp</a>
+        <a href="/cdn-cgi/l/email-protection#9efdf1f0eaffeaf1defdf3f7f0f8f1ecf3ffeaf7fdffb0fdf1f3b0fcec"><span
+            class="__cf_email__"
+            data-cfemail="d4b7bbbaa0b5a0bb94b7b9bdbab2bba6b9b5a0bdb7b5fab7bbb9fab6a6">[email&#160;protected]</span></a>
+        <a href="tel:+553533641376">(35) 3364-1376</a>
+        <span style="color:var(--text-muted)">Seg-Sex: 8h-18h | Sáb: 8h-12h</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 CM Informática. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Seu Carrinho</h3>
+      <button onclick="toggleCart()" class="cart-close">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+        </svg>
+        <p>Seu carrinho está vazio</p>
+        <a href="#produtos" class="btn-secondary" onclick="toggleCart()" style="font-size:.85rem;padding:10px 24px">Ver
+          produtos</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+      <div class="cart-pix">
+        <span>Via PIX</span>
+        <strong id="cartPix" style="color:var(--success)">R$ 0,00</strong>
+      </div>
+      <a href="https://wa.me/553533641376?text=Olá! Quero finalizar minha compra." class="btn-primary" id="checkoutBtn"
+        target="_blank" style="width:100%;justify-content:center;margin-top:12px">
+        Finalizar pelo WhatsApp
+      </a>
+      <p style="text-align:center;color:var(--text-muted);font-size:.75rem;margin-top:8px">Pagamento seguro e confirmado
+        na hora</p>
+    </div>
+  </aside>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/553533641376?text=Olá! Vim pelo site e preciso de ajuda." class="whatsapp-float"
+    target="_blank" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+      <polyline points="22 4 12 14.01 9 11.01" />
+    </svg>
+    <span id="toastMsg">Produto adicionado!</span>
+  </div>
+
+  <script src="script.js"></script>
+  s
+</body>
+
+</html>
